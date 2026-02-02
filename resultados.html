@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Resultados</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="serie.css">
+</head>
+<body>
+  <div class="container">
+    <h1 class="text-center">Recomendaciones para ti</h1>
+    <div id="resultado" class="mt-4"></div>
+
+    <div class="paginacion mt-4 text-center">
+      <button id="prevPage" class="btn btn-secondary">⏮️ Anterior</button>
+      <span id="paginaActual">1</span>
+      <button id="nextPage" class="btn btn-secondary">Siguiente ⏭️</button>
+    </div>
+
+    <div class="mt-4 text-center">
+      <a href="Peliculas.html" class="a2">Volver al Inicio</a>
+    </div>
+  </div>
+
+  <script>
+    const API_KEY = "b8748579541926e9e1c46c4fc32d6e47";
+    const parametros = JSON.parse(localStorage.getItem("parametrosBusqueda"));
+    let currentPage = 1;
+
+    function cargarPeliculas() {
+      const { tipo, idioma, genreId, compania } = parametros;
+      let certificationFilter = "";
+
+      if (compania === "familia") {
+        certificationFilter = "&certification.lte=PG-13&certification_country=US";
+      }
+
+      const API_URL = `https://api.themoviedb.org/3/discover/${tipo}?api_key=${API_KEY}&with_genres=${genreId}&language=${idioma}&sort_by=popularity.desc&page=${currentPage}${certificationFilter}`;
+
+      fetch(API_URL)
+        .then(res => res.json())
+        .then(data => {
+          const resultado = document.getElementById("resultado");
+          resultado.innerHTML = "";
+
+          if (data.results.length > 0) { 
+            data.results.forEach(item => {
+              const title = tipo === "movie" ? item.title : item.name;
+              resultado.innerHTML += `
+                <div class="mb-4">
+                  <h3>${title}</h3>
+                  <p>${item.overview || 'Sin descripción disponible.'}</p>
+                  <a class="a1" href="https://www.youtube.com/results?search_query=${encodeURIComponent(title)} tráiler" target="_blank">Ver tráiler</a>
+                </div>
+                <hr>
+              `;
+            });
+            document.getElementById("paginaActual").textContent = currentPage;
+          } else {
+            resultado.innerHTML = "<p>No se encontraron resultados.</p>";
+          }
+        })
+        .catch(error => {
+          console.error("Error al obtener datos:", error);
+        });
+    }
+
+    document.getElementById("prevPage").addEventListener("click", () => {
+      if (currentPage > 1) {
+        currentPage--;
+        cargarPeliculas();
+        window.scroll({top:0 ,behavior:"smooth"})
+      }
+    });
+
+    document.getElementById("nextPage").addEventListener("click", () => {
+      currentPage++;
+      cargarPeliculas();
+      window.scroll({top:0,behavior:"smooth"})
+    });
+
+    if (parametros) cargarPeliculas();
+  </script>
+</body>
+</html>

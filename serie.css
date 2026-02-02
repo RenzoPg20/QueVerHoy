@@ -1,0 +1,48 @@
+body {
+  margin: 0;
+  height: 100vh;
+  background: linear-gradient(135deg, #0f0c29, #302b63, #24243e);
+  background-attachment: fixed;
+  background-repeat: no-repeat;
+  background-size: cover;
+  color: #ffffff;
+  font-family: 'Segoe UI', sans-serif;
+}
+
+.container {
+  max-width: 600px;
+  padding: 20px;
+  background: transparent;
+  border-radius: 10px;
+}
+
+label, select, button {
+  margin: 10px 0;
+}
+
+.a1, .a2 {
+  background-color: #000000e8;
+  padding: 10px;
+  color: white;
+  border-radius: 5px;
+  text-decoration: none;
+  display: inline-block;
+}
+
+.btn2 {
+  background: linear-gradient(90deg, #8e2de2, #ff6a00);
+  border: none;
+  color: white;
+  padding: 14px 32px;
+  font-size: 16px;
+  font-weight: bold;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  width: 100%;
+}
+
+.btn2:hover {
+  transform: scale(1.03);
+  box-shadow: 0 0 15px rgba(255, 106, 0, 0.5);
+}

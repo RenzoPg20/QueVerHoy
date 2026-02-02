@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>¿Qué veo hoy?</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="serie.css">
+</head>
+<body>
+  <div class="container">
+    <h1 class="text-center">¿Qué veo hoy?</h1>
+
+    <form id="quizForm">
+      <label>¿Cómo te sientes hoy?</label>
+      <select id="mood" class="form-select">
+        <option value="feliz">Feliz</option>
+        <option value="triste">Triste</option>
+        <option value="motivado">Motivado</option>
+        <option value="nostalgico">Nostálgico</option>
+      </select>
+
+      <label>¿Qué quieres ver?</label>
+      <select id="tipo" class="form-select">
+        <option value="movie">Película</option>
+        <option value="tv">Serie</option>
+      </select>
+
+      <label>¿Idioma preferido?</label>
+      <select id="idioma" class="form-select">
+        <option value="es-ES">Español</option>
+        <option value="en-US">Inglés</option>
+        <option value="ja-JP">Japonés</option>
+      </select>
+
+      <label>¿Con quién estás?</label>
+      <select id="compania" class="form-select">
+        <option value="familia">Familia</option>
+        <option value="amigos">Amigos</option>
+        <option value="pareja">Pareja</option>
+        <option value="solo">Solo</option>
+      </select>
+
+      <div class="d-grid mt-3">
+        <button type="submit" class="btn2">Recomendar</button>
+      </div>
+
+    </form>
+
+    <footer class="text-center mt-4" style="font-size: 12px; color: #888;">
+      <p>
+        Esta aplicación usa la API de <a href="https://www.themoviedb.org/" target="_blank" style="color: #00adb5;">TMDb</a> pero no está respaldada ni certificada por TMDb.
+      </p>
+      <img src="https://www.themoviedb.org/assets/2/v4/logos/v2/blue_square_2-d537fb228cf3ded904ef09b136fe3fec72548ebc1fea3fbbd1ad9e36364db38b.svg" alt="TMDb Logo" width="40px" height="40px">
+    </footer>
+  </div>
+
+  <script>
+    const moodGenres = {
+      feliz: 35,        // Comedia
+      triste: 18,       // Drama
+      motivado: 28,     // Acción
+      nostalgico: 10749 // Romance
+    };
+
+    document.getElementById("quizForm").addEventListener("submit", function (e) {
+      e.preventDefault();
+
+      const mood = document.getElementById("mood").value;
+      const tipo = document.getElementById("tipo").value;
+      const idioma = document.getElementById("idioma").value;
+      const compania = document.getElementById("compania").value;
+      const genreId = moodGenres[mood];
+
+      const parametros = { tipo, idioma, genreId, compania };
+      localStorage.setItem("parametrosBusqueda", JSON.stringify(parametros));
+
+      window.location.href = "resultados.html";
+    });
+
+    
+  </script>
+</body>
+</html>
